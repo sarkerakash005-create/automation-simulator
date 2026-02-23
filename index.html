@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Automation Simulator</title>
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 40px;
+    }
+    textarea {
+      width: 80%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .output {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      min-height: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Automation Typing Simulator</h1>
+
+<textarea id="inputText" placeholder="Enter your script..."></textarea>
+<br>
+<button onclick="startTyping()">Start</button>
+
+<div class="output" id="output"></div>
+
+<script>
+function startTyping() {
+  let text = document.getElementById("inputText").value;
+  let output = document.getElementById("output");
+  output.innerHTML = "";
+  let i = 0;
+
+  let interval = setInterval(() => {
+    if (i < text.length) {
+      output.innerHTML += text[i];
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, 100);
+}
+</script>
+
+</body>
+</html>
